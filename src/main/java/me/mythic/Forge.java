@@ -17,6 +17,7 @@ public class Forge implements Listener {
 
     private static class Menu implements InventoryHolder {
         final Weapon weapon;
+        ItemStack[] recipe;
         Inventory inv;
         Menu(Weapon weapon) { this.weapon = weapon; }
         @Override public Inventory getInventory() { return inv; }
@@ -29,11 +30,12 @@ public class Forge implements Listener {
 
     public void open(Player p, Weapon w) {
         Menu m = new Menu(w);
+        m.recipe = plugin.recipe(w);
         m.inv = plugin.getServer().createInventory(m, 54, Component.text("Altar of " + w.title));
         for (int i = 0; i < 54; i++) m.inv.setItem(i, named(new ItemStack(Material.BLACK_STAINED_GLASS_PANE), " "));
         for (int i = 0; i < 9; i++) {
             m.inv.setItem(GRID[i], null);
-            ItemStack need = w.recipe[i];
+            ItemStack need = m.recipe[i];
             m.inv.setItem(GUIDE[i], need == null ? null
                     : named(need.clone(), "Needs " + need.getAmount() + "x " + need.getType().name().toLowerCase().replace('_', ' ')));
         }
@@ -74,7 +76,7 @@ public class Forge implements Listener {
         Weapon w = m.weapon;
         if (altars.isClaimed(w)) { p.sendMessage(w.title + " has already been claimed."); return; }
         for (int i = 0; i < 9; i++) {
-            ItemStack need = w.recipe[i], has = m.inv.getItem(GRID[i]);
+            ItemStack need = m.recipe[i], has = m.inv.getItem(GRID[i]);
             boolean empty = has == null || has.getType().isAir();
             if (need == null ? !empty : empty || !has.isSimilar(need) || has.getAmount() < need.getAmount()) {
                 p.sendMessage("The recipe doesn't match yet. Copy the pattern on the right.");
@@ -82,9 +84,9 @@ public class Forge implements Listener {
             }
         }
         for (int i = 0; i < 9; i++) {
-            if (w.recipe[i] == null) continue;
+            if (m.recipe[i] == null) continue;
             ItemStack has = m.inv.getItem(GRID[i]);
-            has.setAmount(has.getAmount() - w.recipe[i].getAmount());
+            has.setAmount(has.getAmount() - m.recipe[i].getAmount());
         }
         altars.claim(w);
         p.closeInventory(); // hands back any leftovers

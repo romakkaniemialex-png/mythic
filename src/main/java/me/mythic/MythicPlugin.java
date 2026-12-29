@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -41,6 +42,37 @@ public class MythicPlugin extends JavaPlugin {
         if (altars != null) altars.removeDisplays();
     }
 
+    public int cooldown(Weapon w) {
+        return getConfig().getInt("cooldowns." + w.id(), w.cooldown);
+    }
+
+    /** Recipe from config.yml; falls back to the built-in one if it has a mistake. */
+    public ItemStack[] recipe(Weapon w) {
+        String path = "recipes." + w.id();
+        List<String> rows = getConfig().getStringList(path + ".shape");
+        String slots = String.join("", rows);
+        if (rows.size() != 3 || slots.length() != 9) return bad(w, "shape needs 3 rows of 3 characters");
+        ItemStack[] out = new ItemStack[9];
+        for (int i = 0; i < 9; i++) {
+            char letter = slots.charAt(i);
+            if (letter == '.') continue;
+            String[] part = getConfig().getString(path + ".ingredients." + letter, "").split(":");
+            Material m = Material.matchMaterial(part[0].trim());
+            if (m == null || !m.isItem() || m.isAir()) return bad(w, "unknown item for letter " + letter);
+            int amount = 1;
+            try { if (part.length > 1) amount = Integer.parseInt(part[1].trim()); }
+            catch (NumberFormatException e) { return bad(w, "bad amount for letter " + letter); }
+            out[i] = new ItemStack(m, Math.max(1, Math.min(amount, m.getMaxStackSize())));
+        }
+        if (Arrays.stream(out).allMatch(java.util.Objects::isNull)) return bad(w, "recipe is empty");
+        return out;
+    }
+
+    private ItemStack[] bad(Weapon w, String why) {
+        getLogger().warning("Recipe for " + w.id() + ": " + why + ". Using the default.");
+        return w.recipe;
+    }
+
     public ItemStack create(Weapon w) {
         ItemStack item = new ItemStack(w.base);
         ItemMeta m = item.getItemMeta();
@@ -48,7 +80,7 @@ public class MythicPlugin extends JavaPlugin {
                 .decorate(TextDecoration.BOLD).decoration(TextDecoration.ITALIC, false));
         m.lore(List.of(line(w.ability, NamedTextColor.AQUA),
                 line("Press your swap-hands key (F) to use", NamedTextColor.GRAY),
-                line("Cooldown: " + w.cooldown + "s", NamedTextColor.DARK_GRAY)));
+                line("Cooldown: " + cooldown(w) + "s", NamedTextColor.DARK_GRAY)));
         m.setItemModel(new NamespacedKey("mythic", w.id()));
         m.setUnbreakable(true);
         m.getPersistentDataContainer().set(key, PersistentDataType.STRING, w.id());

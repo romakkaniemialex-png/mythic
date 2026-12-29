@@ -2,3 +2,136 @@
 cooldown-multiplier: 1.0
 # true = each weapon can only be forged ONCE per server
 one-of-each: false
+
+# Damage is in half-hearts (2 = one heart). Armour reduces it.
+# ability = the F key power, melee-bonus = extra damage on normal hits.
+# After editing, restart the server.
+damage:
+  mjolnir:
+    ability: 10
+    melee-bonus: 0
+  excalibur:
+    ability: 9
+    melee-bonus: 0
+  gungnir:
+    ability: 11
+    melee-bonus: 0
+  trident:
+    ability: 7
+    melee-bonus: 0
+  artemis:
+    breath: 3   # per dragon breath hit (3 = 1.5 hearts)
+    melee-bonus: 0
+  leviathan:
+    ability: 6
+    melee-bonus: 0
+  laevateinn:
+    ability: 8
+    melee-bonus: 0
+  scythe:
+    ability: 6
+    melee-bonus: 0
+  shadowfang:
+    ability: 6
+    melee-bonus: 0
+  ruyi:
+    ability: 8
+    melee-bonus: 0
+  hercules:
+    ability: 13
+    melee-bonus: 2
+  chronos:
+    ability: 0
+    melee-bonus: 0
+
+# Seconds between ability uses
+cooldowns:
+  mjolnir: 12
+  excalibur: 25
+  gungnir: 10
+  trident: 14
+  artemis: 10
+  leviathan: 18
+  laevateinn: 15
+  scythe: 22
+  shadowfang: 8
+  ruyi: 12
+  hercules: 16
+  chronos: 35
+
+# Altar recipes: 3 rows of 3. "." is an empty slot.
+# Each letter is ITEM_NAME:amount (amount is per slot).
+recipes:
+  mjolnir:
+    shape: ["LDL", "LHL", ".B."]
+    ingredients:
+      L: "LIGHTNING_ROD:2"
+      D: "DIAMOND:16"
+      H: "HEAVY_CORE:1"
+      B: "BREEZE_ROD:4"
+  excalibur:
+    shape: [".G.", "GNG", ".S."]
+    ingredients:
+      G: "GOLD_BLOCK:4"
+      N: "NETHER_STAR:1"
+      S: "DIAMOND_SWORD:1"
+  gungnir:
+    shape: ["..D", ".BE", "R.."]
+    ingredients:
+      D: "DIAMOND:24"
+      B: "BLAZE_ROD:8"
+      E: "ENDER_PEARL:16"
+      R: "STICK:16"
+  trident:
+    shape: ["PTP", "PHP", ".P."]
+    ingredients:
+      P: "PRISMARINE_SHARD:16"
+      T: "TRIDENT:1"
+      H: "HEART_OF_THE_SEA:1"
+  artemis:
+    shape: [".QM", "QBM", ".QM"]
+    ingredients:
+      Q: "QUARTZ_BLOCK:10"
+      B: "BOW:1"
+      M: "PHANTOM_MEMBRANE:3"
+  leviathan:
+    shape: ["II.", "IA.", ".D."]
+    ingredients:
+      I: "BLUE_ICE:16"
+      A: "DIAMOND_AXE:1"
+      D: "DIAMOND:8"
+  laevateinn:
+    shape: [".N.", "MNM", ".B."]
+    ingredients:
+      N: "NETHERITE_INGOT:1"
+      M: "MAGMA_BLOCK:32"
+      B: "BLAZE_ROD:16"
+  scythe:
+    shape: ["WWW", ".NS", ".S."]
+    ingredients:
+      W: "WITHER_SKELETON_SKULL:1"
+      N: "NETHERITE_INGOT:1"
+      S: "SOUL_SAND:16"
+  shadowfang:
+    shape: [".E.", "OEO", ".P."]
+    ingredients:
+      E: "ECHO_SHARD:2"
+      O: "OBSIDIAN:16"
+      P: "ENDER_PEARL:16"
+  ruyi:
+    shape: ["..G", ".I.", "G.."]
+    ingredients:
+      G: "GOLD_BLOCK:6"
+      I: "IRON_BLOCK:16"
+  hercules:
+    shape: [".OO", ".NO", "A.."]
+    ingredients:
+      O: "OAK_LOG:32"
+      N: "NETHERITE_INGOT:2"
+      A: "ANCIENT_DEBRIS:4"
+  chronos:
+    shape: ["ACA", "CNC", "ACA"]
+    ingredients:
+      A: "AMETHYST_SHARD:8"
+      C: "CLOCK:2"
+      N: "NETHER_STAR:1"
