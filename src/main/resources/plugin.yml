@@ -1,0 +1,17 @@
+name: MythicWeapons
+version: '1.0'
+main: me.mythic.MythicPlugin
+api-version: '1.21.11'
+commands:
+  mythic:
+    description: Mythic weapons and altars
+    usage: /mythic <list|give|altar>
+  altargive:
+    description: Give a mythic weapon
+    usage: /altargive <weapon> [player]
+  altarspawn:
+    description: Spawn a weapon altar where you look
+    usage: /altarspawn <weapon>
+permissions:
+  mythic.admin:
+    default: op

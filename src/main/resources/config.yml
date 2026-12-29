@@ -1,0 +1,4 @@
+# 1.0 = normal cooldowns, 0.5 = half, 2.0 = double
+cooldown-multiplier: 1.0
+# true = each weapon can only be forged ONCE per server
+one-of-each: false
